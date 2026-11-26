@@ -1,3 +1,4 @@
+'''给表格中的每一个员工建立一个文件夹,文件夹的名字是员工的名字'''
 import os
 
 from openpyxl import load_workbook
