@@ -48,7 +48,7 @@ from pathlib import Path
 
 
 def move_file(base_dir):
-
+    """把文件夹里面的文件,按照类型分别存放"""
     target_folders = [base_dir / "video", base_dir / "photo", base_dir / "others"]
 
     for file in base_dir.rglob("*"):
