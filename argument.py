@@ -4,6 +4,7 @@
 关键数参数是调用函数时,先给一个参数赋值,然后传入函数.
 *args是表示定义函数时,不知道需要传入几个参数,调用时传几个就用几个.
 **args是定义函数时,默认传进来的是一个字典.
+
 关键字参数（调用时）
     您的理解：调用参数时的一个赋值，再传给形参。
     专业术语：通过“参数名=值”的形式，精准投递，不受位置顺序限制。
@@ -14,12 +15,12 @@
     大白话：买车自带一个备用轮胎，你平时不用自己买，但你想换个更好的，随时可以自己买一个换上。"""
 
 
-def foo(a, b):
-    num = a + b
-    print(num)
+# def foo(a, b):
+#     num = a + b
+#     print(num)
 
 
-foo(3, 4)  # -->7
+# foo(3, 4)  # -->7
 
 # 用了*args,就不要在单独写一个参数了.
 # def foo1(a, *args):
@@ -36,13 +37,13 @@ foo(3, 4)  # -->7
 # )
 
 
-def foo2(*args):
-    num = sum(args)
-    print(num)
-    print(args)  # --->一个元组.
+# def foo2(*args):
+#     num = sum(args)
+#     print(num)
+#     print(args)  # --->一个元组.
 
 
-foo2(3, 3, 4)
+# foo2(3, 3, 4)
 
 
 def foo3(**args):
@@ -51,5 +52,8 @@ def foo3(**args):
     print(args)  # --->{'name':'jack','age':20,'score':40}注意'jack'的引号.
     # **args就是把传递进来的参数,当作一个字典.
 
+    # 这个输出很有意思:print输出'jack',带引号.而程序输出是f-str字符串,自动剥离了引号.
 
+
+# 调用函数,传参时,值必须是字符串,jack要加引号.
 foo3(name="jack", age=20, score=40)

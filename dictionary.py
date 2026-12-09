@@ -35,15 +35,11 @@ print(person1["scores"]["数学"])
 j = []
 for i in person1.values():
     j.append(i)
-##    print(j)
+    print(j)
 
 # 以上代码完全等效为:
 j = list(person1.values())
-
-
 print(j[3]["语文"])
-
-
 print(set(dict1.values()))
 """
 关键字参数（调用时）
