@@ -93,6 +93,7 @@ for file in source_dir.rglob("*"):
 
 # 干净版:
 import shutil
+import sys
 from pathlib import Path
 
 
@@ -103,6 +104,7 @@ def operate_file(source_dir, target_dir):
     for file_type in target_type:
         folder = target_dir / file_type
         folder.mkdir(parents=True, exist_ok=True)
+        # 字典的添加键值对: dict{}[key]=value
         target_dirs[file_type] = folder
 
     for file in source_dir.rglob("*"):
@@ -110,7 +112,7 @@ def operate_file(source_dir, target_dir):
             continue
         if file.parent in target_dirs.values():
             continue
-        file_suffix = file.suffix.lower().strip(".")
+        file_suffix = file.suffix.lower().strip("")
         if file_suffix in target_dirs:
             file_folder = target_dirs[file_suffix]
             file_path = file_folder / file.name
@@ -123,7 +125,7 @@ if __name__ == "__main__":
     while True:
         source_input = input("Enter source direction:    ").strip()
         if source_input == "q":
-            exit()
+            sys.exit()
         if not source_input:
             print("enter the direction now.")
             continue
