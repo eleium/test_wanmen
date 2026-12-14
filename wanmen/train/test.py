@@ -4,7 +4,6 @@ while message != "q":
     print(f"hello {message}.")
     break
 
-
 message = input("请输入名字,按q退出  ")
 while message != "q":
     print(f"你好 {message}.")
