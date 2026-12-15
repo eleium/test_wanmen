@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 
 from docx import Document  # 导入word 文档
 from docx.enum.text import WD_PARAGRAPH_ALIGNMENT  # 段落的操作
@@ -19,13 +20,15 @@ from openpyxl import load_workbook
 3,根据不同身份生成的的邀请函放存到不同的目录下."""
 
 
+
 def template_male(name):
     # 建立一个word文档
     word_document = Document()  # 创建word文档对象
+    #中文支持:
     word_document.styles["Normal"].font.name = "Sarasa Mono Sc"
     word_document.styles["Normal"]._element.rPr.rFonts.set(qn("w:eastAsia"), "Sarasa Mono Sc")
 
-    # 创建段落p1
+    # 创建段落p1 标题
     p1 = word_document.add_paragraph()  # 在word 中添加段落
     p1.alignment = WD_PARAGRAPH_ALIGNMENT.CENTER  # 这个段落居中 .alignment:居中
 
@@ -33,24 +36,29 @@ def template_male(name):
     run_text_p1 = p1.add_run("万门大学客户大会")
     run_text_p1.font.size = Pt(20)
 
-    # 添加段落p2
+    # 添加段落p2 邀请函三个字,大标题
     p2 = word_document.add_paragraph()
     p2.alignment = WD_PARAGRAPH_ALIGNMENT.CENTER
     # 添加文字
     run_text_p2 = p2.add_run("邀请函")
+    run_text_p2.font.name='simsun'
+    run_text_p2._element.rPr.rFonts.set(qn('w:eastAsia'),'simsun')
     run_text_p2.font.size = Pt(36)
 
-    # 添加段落p3
+    # 添加段落p_customer
     p_customer = word_document.add_paragraph()
     p_customer.alignment = WD_PARAGRAPH_ALIGNMENT.LEFT
     # 添加文字:
-    run_text_cust = p_customer.add_run("尊敬的 %s 先生" % name)
+    run_text_cust = p_customer.add_run(f"尊敬的 {name} 先生:")
+    run_text_cust.font.color.rgb=RGBcolor(170,44,112)
     run_text_cust.font.size = Pt(20)
 
     # 创建段落p3
     p3 = word_document.add_paragraph()
     # 添加文字
     run_text_p3 = p3.add_run("        诚邀请您参加由万门大学组织的客户答谢会.请于2020年10月1日在北京万门大学总部准时出席.")
+    run_text_p3.font.name='宋'
+    run_text_p3.font._element.rPr.rFonts.set(qn('w:eastAsia'),'simsun')
     run_text_p3.font.size = Pt(16)
 
     # 添加段落p4,插入公司logo图片
@@ -62,7 +70,7 @@ def template_male(name):
 
     Guest = "/home/elei/test/wanmen/file_operation/guest"
     os.makedirs(Guest, exist_ok=True)
-    word_document.save(os.path.join(Guest, "%s.docx" % name))
+    word_document.save(os.path.join(Guest, f'{name}.docx'))
 
 
 def template_female(name):
@@ -90,7 +98,7 @@ def template_female(name):
     p_customer = word_document.add_paragraph()
     p_customer.alignment = WD_PARAGRAPH_ALIGNMENT.LEFT
     # 添加文字:
-    run_text_cust = p_customer.add_run("尊敬的 %s 女士" % name)
+    run_text_cust = p_customer.add_run(f"尊敬的  {name}女士")
     run_text_cust.font.size = Pt(20)
 
     # 创建段落p3
